@@ -1,4 +1,5 @@
 //1-indexed nodes so that parent of 1 can be 0
+//subtree is in [tin[v], tout[v]] (tout[v] is inclusive)
 struct EulerTour {
     int n, timer;
     vector<int> tin, tout, parent;
@@ -33,6 +34,6 @@ struct EulerTour {
                 dfsorder(u, v);
             }
         }
-        tout[v] = timer;
+        tout[v] = timer - 1;
     }
 };
