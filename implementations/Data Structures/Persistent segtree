@@ -1,3 +1,4 @@
+//0-indexed persistent segtree
 //instead of build you could use roots.pb(0), making 0 the void node, which points to itself.
 //this change allows to make the tree sparse(any ranges)
 struct PersistentSegTree {
