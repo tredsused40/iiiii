@@ -11,10 +11,10 @@ struct EulerTour {
         graf.clear();
         tin.clear();
         tout.clear();
-        parent.resize(n);
-        graf.resize(n);
-        tin.resize(n);
-        tout.resize(n);
+        parent.resize(n + 1);
+        graf.resize(n + 1);
+        tin.resize(n + 1);
+        tout.resize(n + 1);
         tin[0] = 0;
         tout[0] = n;
     }
