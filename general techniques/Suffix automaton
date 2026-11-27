@@ -1,0 +1,4 @@
+Right context of string t wrt s is the set of strings t1 such that t + t1 is a suffix of s
+Let v be some state. v contains some number of strings such that their right context is the same.
+It is easy to prove that it looks like s[i..j], s[i+1..j], ..., s[i+k..j]
+Let link[v] be an edge from state v to a state that contains s[i+k+1...j]
