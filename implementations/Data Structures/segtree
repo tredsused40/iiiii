@@ -13,7 +13,7 @@ struct SegTree {
         n = n_;
         tree.clear();
         tree.resize(4 * n + 2);
-        _0.mx = 0;
+        _0.mx = -inf;
     }
  
     node createnode(const int &x) {
