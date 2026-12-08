@@ -56,17 +56,17 @@ struct HLD {
         }
     }
     int query(int u, int v) {
-        int res = 0;
+        int res = -inf;
         while(head[u] != head[v]) {
             if(depth[head[u]] < depth[head[v]]) {
                 swap(u, v);
             }
-            res = max(res, segtree.query(tin[head[u]], tin[u]));
+            res = max(res, segtree.query(tin[head[u]], tin[u]).mx);
             u = parent[head[u]];
         }
         if(tin[u] > tin[v])
             swap(u, v);
-        res = max(res, segtree.query(tin[u], tin[v]));//change to tin[u] + 1 if values are in edges
+        res = max(res, segtree.query(tin[u], tin[v]).mx);//change to tin[u] + 1 if values are in edges
         return res;
     }
     void upd(int u, int val) {
