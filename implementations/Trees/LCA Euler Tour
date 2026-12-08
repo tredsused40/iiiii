@@ -1,8 +1,7 @@
-
 //1-indexed nodes so that parent of 1 can be 0
 struct EulerTourLCA {
     int n, timer;
-    vector<int> tin, parent, depth;
+    vector<int> tin, tout, parent, depth;
     vector<vector<int>> graf;
     array<vector<int>, lg> st;
 
@@ -11,15 +10,17 @@ struct EulerTourLCA {
         timer = 0;
         graf.clear();
         tin.clear();
+        tout.clear();
         parent.clear();
         depth.clear();
-        graf.resize(n);
-        tin.resize(n);
-        parent.resize(n);
+        graf.resize(n + 1);
+        tin.resize(n + 1);
+        tout.resize(n + 1);
+        parent.resize(n + 1);
         depth.resize(n, 0);
         for(int i = 0; i < lg; i++) {
             st[i].clear();
-            st[i].resize(n * 2);
+            st[i].resize(n * 2 + 2);
         }
     }
 
@@ -41,6 +42,7 @@ struct EulerTourLCA {
                 timer++;
             }
         }
+        tout[v] = timer;
     }
 
     inline int stget(const int &u, const int &v) {
