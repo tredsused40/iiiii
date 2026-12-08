@@ -9,7 +9,7 @@ void dfs(int v) {
         if(used[edge_ind])
             continue;
         used[edge_ind] = 1;
-        dfs(cur[u]);
+        dfs(u);
         //add edge from v to u to the back of path
     }
     //or add vertex v to the back of path
