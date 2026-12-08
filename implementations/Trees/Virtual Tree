@@ -15,7 +15,6 @@ vector<array<int, 2>> virtualtree(vector<int> nodes) {
     stack<int> st;
     vector<array<int, 2>> ans;
     for(int i : nodes) {
-        ccnt[i] = 0;
         while(!st.empty() && tree.tout[st.top()] < tree.tout[i])
             st.pop();
         int cp = -1;
