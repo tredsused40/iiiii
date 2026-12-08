@@ -1,0 +1,21 @@
+#include <ext/pb_ds/assoc_container.hpp>
+#include <ext/pb_ds/tree_policy.hpp>
+
+using namespace __gnu_pbds;
+
+template <typename T>
+using ordered_set = tree<T, null_type, less<T>, rb_tree_tag, tree_order_statistics_node_update>;
+
+int main() {
+    ordered_set<int> s;//the same functionality as normal set but has these two funtions
+    s.insert(40);
+    s.insert(20);
+    s.insert(30);
+    s.insert(10);
+
+    // 0-indexed k-th smallest element
+    cout << *s.find_by_order(2) << "\n"; // Outputs 30
+
+    // Count of elements strictly smaller than 25
+    cout << s.order_of_key(25) << "\n";  // Outputs 2
+}
