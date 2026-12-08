@@ -2,7 +2,7 @@ const int mod = 1e9 + 7;
 
 struct mint {
     int val;
-    mint(int a = 0) {
+    mint(ll a = 0) {
         val = (a % mod + mod) % mod;
     }
     friend mint operator +(mint a, mint b) {
