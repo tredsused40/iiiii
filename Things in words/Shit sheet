@@ -1,0 +1,8 @@
+https://atcoder.jp/contests/adt_all_20261201_1/tasks/abc474_f
+The key idea: the resulting array is just one number repeated, what if you know this number?
+Say the number is x, then for each element you can get number of operations as a linear function of x.
+
+https://atcoder.jp/contests/abc149/tasks/abc149_e
+The key idea: You want to do the largest value handshakes each time, but the total amount of them is large
+How to speedup? The same as previous kinda, what if you know the lowest value of handshake?
+You can find the lowest value by binary search
