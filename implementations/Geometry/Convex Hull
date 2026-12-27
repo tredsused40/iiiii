@@ -1,0 +1,93 @@
+using ptype = ll;
+
+//point is a vector from (0, 0) to (x, y)
+struct point {
+    ptype x, y;
+
+    point(ptype x1 = 0, ptype y1 = 0): x(x1), y(y1) {}
+
+    friend point operator -(point a, point b) {
+        return point(a.x - b.x, a.y - b.y);
+    }
+
+    bool operator ==(point a) {
+        return (x == a.x && y == a.y);
+    }
+};
+
+//dot product of two vectors (a, b) is the length of a multiplied by length of projection of b on a.
+//length of projection of b on a is b * cos(alpha), where alpha is the angle between a and b
+ptype dot(point a, point b) {
+    return a.x * b.x + a.y * b.y;
+}
+
+//cross product of two vectors (a, b) is the oriented area of parallelogram formed by a and b
+//it is positive when b is located counter-clockwise with respect to a
+//so we get the following formula: length of a multiplied by length of b multiplied by sin(alpha)
+//alpha is the counter-clockwise angle from a to b, if it's < 180 the result is positive, and negative otherwise
+//one can notice that height of parallelogram is projection of b on a rotated by 90, so we get cross(a, b) = dot(r(a), b)
+//r(a) is a rotated by 90 degrees counter-clockwise:(x, y) -> (-y, x)
+ptype cross(point a, point b) {
+    return a.x * b.y - a.y * b.x;
+}
+
+//square of length
+ptype norm(point a) {
+    return a.x * a.x + a.y * a.y;
+}
+
+//for points a, b, c determines the orientation of vector bc with respect to vector ab
+//0 is collinear, 1 is counter-clockwise, -1 clockwise
+int orientation(point a, point b, point c) {
+    ptype cp = cross(b - a, c - b);
+    if(cp == 0)
+        return 0;
+    if(cp < 0)
+        return -1;
+    return 1;
+}
+
+//determines whether these three points can coexist on convex hull
+bool good(point a, point b, point c, bool col) {
+    int co = orientation(a, b, c);
+    return (co == 1 || (co == 0 && col));
+}
+
+//returns convex hull in counter-clockwise order
+vector<point> convex_hull(vector<point> vc, bool collinear = false) {
+    sort(all(vc), [](point a, point b){
+        if(a.y != b.y)
+            return a.y < b.y;
+        return a.x < b.x;
+    });
+    vc.erase(unique(all(vc)), vc.end());
+
+    int n = vc.size();
+    point pivot = vc[0];
+    sort(all(vc), [&pivot](point a, point b){
+        int co = orientation(pivot, a, b);
+        if(co == 0)
+            return norm(a - pivot) < norm(b - pivot);
+        return co == 1;
+    });
+
+    if(collinear) {
+        int pos = n - 1;
+        while(pos >= 0 && orientation(pivot, vc[pos], vc.back()) == 0)
+            pos--;
+        reverse(vc.begin() + pos + 1, vc.end());
+    }
+
+    vector<point> ans;
+    int m = 0;
+    for(int i = 0; i < n; i++) {
+        while(m >= 2 && !good(ans[m - 2], ans[m - 1], vc[i], collinear)) {
+            m--;
+            ans.pop_back();
+        }
+        m++;
+        ans.pb(vc[i]);
+    }
+
+    return ans;
+}
