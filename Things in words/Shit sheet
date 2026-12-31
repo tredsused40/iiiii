@@ -6,3 +6,12 @@ https://atcoder.jp/contests/abc149/tasks/abc149_e
 The key idea: You want to do the largest value handshakes each time, but the total amount of them is large
 How to speedup? The same as previous kinda, what if you know the lowest value of handshake?
 You can find the lowest value by binary search
+
+https://atcoder.jp/contests/adt_all_20261102_2/tasks/abc363_f
+Think about the answer structure: Palindromes are either a single character, or they have equal character on both ends
+
+https://codeforces.com/contest/2301/problem/F
+Try finding some reliable method of building something that satisfies all the requirements
+Right here, idk how, but the idea you should have is: Each time pick the lowest prefix sum, and either discard that array, or add an element to it
+Why this construction method? Because we know that if currect min pref sum is x, then the max pref sum is < x + m
+This means if we have y active arrays, there are exactly m - y + 1 choices of the next element for the min pref sum array
