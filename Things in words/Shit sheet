@@ -15,3 +15,7 @@ Try finding some reliable method of building something that satisfies all the re
 Right here, idk how, but the idea you should have is: Each time pick the lowest prefix sum, and either discard that array, or add an element to it
 Why this construction method? Because we know that if currect min pref sum is x, then the max pref sum is < x + m
 This means if we have y active arrays, there are exactly m - y + 1 choices of the next element for the min pref sum array
+
+https://atcoder.jp/contests/arc112/tasks/arc112_c
+Idk this feels fairly straightforward, the piece always traverses the entire subtree so the idea of subtree dp is natural
+Also it is fairly obvious that you care about who gets to move after you enter and exit the subtree, and the fact that you should look at the difference of scores
